@@ -1,23 +1,26 @@
 {
   "schema": 1,
-  "updated": "2026-10-26",
+  "updated": "2026-12-30",
   "sources": [
     "https://platform.claude.com/docs/en/about-claude/pricing",
     "https://developers.openai.com/api/docs/pricing"
   ],
   "notes": [
     "USD per million tokens at API list prices. cacheWrite = 5-minute write (Claude) or cache write (OpenAI); cacheWrite1h = Claude 1-hour write. A missing cacheWrite bills at the input price.",
-    "Claude fast mode is 2x on Opus 5.5, Opus 5, Opus 4.8 (official). OpenAI fast multipliers per model follow the Fast tier (Priority until 2026-07-30); rows no longer on the pricing page (older codex models) follow their model pages.",
+    "Claude fast mode is 2x on Fable 5.2, Mythos 5.2, Opus 5.6, Opus 5.5 and Opus 5 (official); Opus 4.8 left the page and keeps its last listed 2x. OpenAI fast multipliers per model follow the Fast tier (Priority until 2026-07-30); rows no longer on the pricing page (older codex models) follow their model pages.",
     "Claude 4.6+ (except Haiku 5.5) and Mythos Preview bill the full 1M context at standard rates. Haiku 5.5: over 100K prompt tokens, every rate x5. OpenAI: over 272K input tokens, input-side rates x2 and output x1.5."
   ],
   "claude": {
     "webSearch": 0.01,
     "usOnlyMultiplier": 1.1,
     "models": [
+      { "id": "claude-fable-5-2", "input": 8, "output": 40, "cacheRead": 0.2, "cacheWrite": 10, "cacheWrite1h": 16, "fast": 2 },
+      { "id": "claude-mythos-5-2", "input": 8, "output": 40, "cacheRead": 0.2, "cacheWrite": 10, "cacheWrite1h": 16, "fast": 2 },
       { "id": "claude-fable-5-1", "input": 10, "output": 50, "cacheRead": 0.25, "cacheWrite": 12.5, "cacheWrite1h": 20 },
       { "id": "claude-mythos-5-1", "input": 10, "output": 50, "cacheRead": 0.25, "cacheWrite": 12.5, "cacheWrite1h": 20 },
       { "id": "claude-fable-5", "input": 10, "output": 50, "cacheRead": 1, "cacheWrite": 12.5, "cacheWrite1h": 20 },
       { "id": "claude-mythos-5", "input": 10, "output": 50, "cacheRead": 1, "cacheWrite": 12.5, "cacheWrite1h": 20 },
+      { "id": "claude-opus-5-6", "input": 4, "output": 20, "cacheRead": 0.2, "cacheWrite": 5, "cacheWrite1h": 8, "fast": 2 },
       { "id": "claude-opus-5-5", "input": 4, "output": 20, "cacheRead": 0.2, "cacheWrite": 5, "cacheWrite1h": 8, "fast": 2 },
       { "id": "claude-opus-5", "input": 5, "output": 25, "cacheRead": 0.5, "cacheWrite": 6.25, "cacheWrite1h": 10, "fast": 2 },
       { "id": "claude-opus-4-8", "input": 5, "output": 25, "cacheRead": 0.5, "cacheWrite": 6.25, "cacheWrite1h": 10, "fast": 2 },
@@ -26,6 +29,7 @@
       { "id": "claude-opus-4-5", "input": 5, "output": 25, "cacheRead": 0.5, "cacheWrite": 6.25, "cacheWrite1h": 10 },
       { "id": "claude-opus-4-1", "input": 15, "output": 75, "cacheRead": 1.5, "cacheWrite": 18.75, "cacheWrite1h": 30 },
       { "id": "claude-opus-4", "input": 15, "output": 75, "cacheRead": 1.5, "cacheWrite": 18.75, "cacheWrite1h": 30 },
+      { "id": "claude-sonnet-5-6", "input": 2, "output": 10, "cacheRead": 0.1, "cacheWrite": 2.5, "cacheWrite1h": 4 },
       { "id": "claude-sonnet-5-5", "input": 2, "output": 10, "cacheRead": 0.1, "cacheWrite": 2.5, "cacheWrite1h": 4 },
       { "id": "claude-sonnet-5", "input": 2, "output": 10, "cacheRead": 0.2, "cacheWrite": 2.5, "cacheWrite1h": 4 },
       { "id": "claude-sonnet-4-6", "input": 3, "output": 15, "cacheRead": 0.3, "cacheWrite": 3.75, "cacheWrite1h": 6 },
@@ -38,11 +42,18 @@
   },
   "openai": {
     "models": [
+      { "id": "gpt-6.3-astra", "input": 8, "output": 40, "cacheRead": 0.4, "cacheWrite": 10, "fast": 2, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
+      { "id": "gpt-6.2-astra", "input": 8, "output": 40, "cacheRead": 0.4, "cacheWrite": 10, "fast": 2, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
       { "id": "gpt-6-astra", "input": 10, "output": 50, "cacheRead": 1, "cacheWrite": 12.5, "fast": 2, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
+      { "id": "gpt-6.2-sol", "input": 2, "output": 10, "cacheRead": 0.1, "cacheWrite": 2.5, "fast": 2, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
       { "id": "gpt-6.1-sol", "input": 2, "output": 10, "cacheRead": 0.1, "cacheWrite": 2.5, "fast": 2, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
       { "id": "gpt-6-sol", "input": 2, "output": 10, "cacheRead": 0.2, "cacheWrite": 2.5, "fast": 2, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
+      { "id": "gpt-6.1-terra", "input": 1, "output": 5, "cacheRead": 0.05, "cacheWrite": 1.25, "fast": 2, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
       { "id": "gpt-6-luna", "input": 0.1, "output": 0.5, "cacheRead": 0.01, "cacheWrite": 0.125, "fast": 2, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
-      { "id": "gpt-5.6-sol", "input": 4, "output": 20, "cacheRead": 0.4, "cacheWrite": 5, "fast": 2, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
+      { "id": "gpt-6.2-cyber", "input": 40, "output": 200, "cacheRead": 2, "cacheWrite": 50, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
+      { "id": "gpt-6-cyber", "input": 20, "output": 100, "cacheRead": 2, "cacheWrite": 25, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
+      { "id": "gpt-6-rosalind", "input": 10, "output": 50, "cacheRead": 1, "cacheWrite": 12.5, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
+      { "id": "gpt-5.6-sol", "input": 5, "output": 30, "cacheRead": 0.5, "cacheWrite": 6.25, "fast": 2, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
       { "id": "gpt-5.6-terra", "input": 2, "output": 12, "cacheRead": 0.2, "cacheWrite": 2.5, "fast": 2, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
       { "id": "gpt-5.6-luna", "input": 0.2, "output": 1.2, "cacheRead": 0.02, "cacheWrite": 0.25, "fast": 2, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },
       { "id": "gpt-5.6-cyber", "input": 12.5, "output": 75, "cacheRead": 1.25, "cacheWrite": 15.625, "longContext": { "above": 272000, "input": 2, "output": 1.5 } },

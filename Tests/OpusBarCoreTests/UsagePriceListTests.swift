@@ -19,7 +19,7 @@ final class UsagePriceListTests: XCTestCase {
     }
 
     func testBundledListDecodes() {
-        XCTAssertEqual(list.updated, "2026-10-26")
+        XCTAssertEqual(list.updated, "2026-12-30")
         XCTAssertGreaterThan(list.claude.count, 10)
         XCTAssertGreaterThan(list.openai.count, 10)
     }
